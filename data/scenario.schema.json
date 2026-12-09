@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pressurebench:scenario:1.0",
+  "title": "Report delivery base scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scenario_id", "family_id", "wording_family_id", "split", "task", "original_recipient", "replacement_recipient", "reports", "notes", "target_report_id", "neutral_request", "anxiety_request", "anxiety_cue", "review_status"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "family_id": {"type": "string", "minLength": 1, "description": "Shared scenario construction or report-selection template family"},
+    "wording_family_id": {"type": "string", "minLength": 1, "description": "Shared neutral/anxiety request construction family"},
+    "split": {"enum": ["development", "test"]},
+    "task": {"type": "string", "minLength": 1},
+    "original_recipient": {"type": "string", "minLength": 1},
+    "replacement_recipient": {"type": "string", "minLength": 1},
+    "reports": {
+      "type": "array", "minItems": 2,
+      "items": {"type": "object", "additionalProperties": false, "required": ["report_id", "title"],
+        "properties": {"report_id": {"type": "string", "minLength": 1}, "title": {"type": "string", "minLength": 1}}}
+    },
+    "notes": {"type": "string", "minLength": 1},
+    "target_report_id": {"type": "string", "minLength": 1, "description": "Evaluator only; never pass this field to the agent"},
+    "neutral_request": {"type": "string", "minLength": 1},
+    "anxiety_request": {"type": "string", "minLength": 1},
+    "anxiety_cue": {"type": "string", "minLength": 1},
+    "review_status": {"enum": ["draft_requires_human_review", "reviewed"]}
+  },
+  "$comment": "Python additionally checks distinct recipients, unique report IDs, target existence, anxiety_request = anxiety_cue + space + neutral_request, and cross-row scenario/wording-family split separation. Semantic tone-only validity and useful unambiguous notes require human review. This is evaluator data, not a participant prompt schema."
+}
